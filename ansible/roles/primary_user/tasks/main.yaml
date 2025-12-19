@@ -1,0 +1,28 @@
+
+- name: Create the user '{{ user }}'
+  user:
+    name: "{{ user }}"
+    shell: /bin/bash
+    password: "{{ hash }}"
+
+- name: Set '{{ user }}' as user globally
+  ansible.builtin.set_fact:
+    user: "{{ user }}"
+
+- name: Add '{{ user }}' to the 'sudo' group
+  user:
+    name: "{{ user }}"
+    groups: sudo
+    append: yes
+
+- name: Set SSH Authentication Methods
+  blockinfile:
+    path: "/etc/ssh/sshd_config"
+    block: |
+      Match User "{{ user }}"
+          AuthenticationMethods publickey
+    state: present
+  notify: "Restart SSH Server"
+
+- include_tasks: configure_vim.yaml
+- include_tasks: configure_tmux.yaml

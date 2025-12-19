@@ -1,0 +1,26 @@
+
+- name: Install ruby
+  apt:
+    pkg:
+      - build-essential
+      - ruby
+      - ruby-dev
+      - rubygems
+    state: latest
+
+- name: Check if Ruby is added to $PATH
+  lineinfile:
+    name: /home/{{ user }}/.bashrc
+    line: "# add ruby to path"
+    state: present
+  check_mode: yes
+  register: line_present
+
+- name: Add Ruby to $PATH
+  ansible.builtin.lineinfile:
+    path: /home/{{ user }}/.bashrc
+    line: |
+
+      # add ruby to path
+      export PATH=$PATH:/home/{{ user }}/.local/share/gem/ruby/3.0.0/bin
+  when: line_present.changed == true

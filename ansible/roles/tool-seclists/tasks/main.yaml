@@ -1,0 +1,29 @@
+- name: Check if SecLists is installed
+  stat:
+    path: /usr/share/SecLists
+  register: seclists
+
+- name: Download SecLists
+  ansible.builtin.git:
+    repo: https://github.com/danielmiessler/SecLists
+    dest: /usr/share/SecLists
+  when: not seclists.stat.exists
+
+- name: Check if rockyou is unarchived
+  stat:
+    path: /usr/share/SecLists/Passwords/Leaked-Databases/rockyou.txt
+  register: rockyou
+
+- name: Unarchive rockyou.txt
+  ansible.builtin.unarchive:
+    src: /usr/share/SecLists/Passwords/Leaked-Databases/rockyou.txt.tar.gz
+    dest: /usr/share/SecLists/Passwords/Leaked-Databases/
+    remote_src: yes
+  when: not seclists.stat.exists
+
+- name: Change file permissions to rockyou.txt
+  ansible.builtin.file:
+    path: /usr/share/SecLists/Passwords/Leaked-Databases/rockyou.txt
+    owner: root
+    group: root
+    mode: '0644'

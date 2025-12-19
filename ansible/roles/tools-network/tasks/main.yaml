@@ -1,0 +1,55 @@
+- name: Update apt cache
+  apt:
+    update_cache: true
+
+- name: Install packages for working with protocols with apt
+  apt:
+    pkg: 
+      - hping3
+      - remmina
+      - krb5-user
+      - smbclient
+      - cadaver
+      - snmp
+      - ldap-utils
+      - rdate
+      - nfs-common
+      - wireshark
+      - tshark
+      - ngrep
+      - nmap
+      - proxychains4
+    state: latest
+
+# PCredz
+- name: Install apt packages needed for PCredz
+  apt:
+    pkg:
+     - libpcap-dev
+     - file
+    state: latest
+
+- include_tasks: helpers/install_python_tool.yaml
+  vars:
+    name: PCredz
+    link: https://github.com/lgandx/PCredz
+    install_requirementstxt: false
+
+- name: Install required PCredz modules with pip
+  ansible.builtin.pip:
+    name: 
+      - Cython
+      - python-libpcap
+    virtualenv: /home/{{ user }}/pyenv/PCredz
+
+# scapy
+- name: Install scapy
+  become: true
+  become_user: '{{ user }}'
+  community.general.pipx:
+    name: scapy
+
+- name: Install scapy to the user's pyenv folder
+  ansible.builtin.pip:
+    name: scapy
+    virtualenv: /home/{{ user }}/pyenv/scapy

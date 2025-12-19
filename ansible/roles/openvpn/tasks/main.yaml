@@ -1,0 +1,23 @@
+
+- name: Install OpenVPN
+  apt:
+    pkg:
+      - openvpn
+    update_cache: true
+
+- name: Create the vpn directory
+  file:
+    path: /root/vpn
+    state: directory
+    owner: root
+    group: root
+    mode: 0700
+
+- name: Copy OpenVPN configs
+  ansible.builtin.copy:
+    src: "{{ item  }}"
+    dest: /root/vpn/
+    owner: root
+    group: root
+    mode: 0600
+  with_fileglob: "files/*"

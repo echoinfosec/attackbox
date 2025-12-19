@@ -1,0 +1,40 @@
+
+- name: Install xubuntu and lightdm
+  apt:
+    pkg:
+      - xubuntu-core
+      - lightdm
+    state: latest
+    update_cache: true
+
+- name: Change default display manager to lightdm
+  copy:
+    dest: /etc/X11/default-display-manager
+    content: |
+      /usr/sbin/lightdm
+    owner: root
+    group: root
+    mode: 0644
+
+- name: Uninstall gdm3
+  apt:
+    name: gdm3
+    state: absent
+    update_cache: true
+
+- name: Remove unused gdm files
+  ansible.builtin.file:
+    path: /usr/share/gdm
+    state: absent
+
+- name: Remove unused xsession files
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  loop:
+    - /usr/share/xsessions/ubuntu-xorg.desktop
+    - /usr/share/xsessions/ubuntu.desktop
+    - /usr/share/xsessions/xfce.desktop
+
+- name: Reboot
+  ansible.builtin.reboot:

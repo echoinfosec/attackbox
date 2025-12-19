@@ -1,0 +1,28 @@
+---
+- name: Provision Local VM
+  hosts: all
+  become: yes
+  become_method: sudo
+  remote_user: ubuntu
+
+  roles:
+      - role: basics
+      - role: primary_user
+      - role: lang-golang
+      - role: lang-powershell
+      - role: lang-python
+      - role: lang-ruby
+      - role: docker
+      - role: openvpn
+      - role: ui
+      - role: tool-seclists
+      - role: tools-crypto
+      - role: tools-exploit-re
+      - role: tools-network
+      - role: tools-web
+      - role: tools-windows
+
+  # credentials for the primary user
+  vars:
+    - user: operator
+    - hash: $6$fN3qcJHeSP/Taj6U$k5IyLMOuF53UJSnBDXQSdnTdX7QjKjyUWdeLeo7jEDdBO9SCWd/THL2OJAXUMekKfuPfMV6hwWWnZUAeE1wZY/

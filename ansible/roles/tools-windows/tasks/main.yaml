@@ -1,0 +1,94 @@
+
+## Python Tooling ##
+
+# PKINTtools
+- include_tasks: helpers/install_python_tool.yaml
+  vars:
+    name: PKINITtools
+    link: https://github.com/dirkjanm/PKINITtools
+    install_requirementstxt: true
+
+# PlumHound
+- include_tasks: helpers/install_python_tool.yaml
+  vars:
+    name: PlumHound
+    link: https://github.com/PlumHound/PlumHound/
+    install_requirementstxt: true
+
+# reponder
+- include_tasks: helpers/install_python_tool.yaml
+  vars:
+    name: responder
+    link: https://github.com/lgandx/Responder
+    install_requirementstxt: true
+
+# BloodHound
+- include_tasks: install_bloodhound.yaml
+
+## pipx tools ##
+
+# the installed version of pipx doesn't have the "global" option, so use "become" for now
+- name: Install netexec from git repository
+  become: true
+  become_user: '{{ user }}'
+  community.general.pipx:
+    name: netexec
+    source: git+https://github.com/Pennyw0rth/NetExec.git
+
+- name: Install pipx packages
+  become: true
+  become_user: '{{ user }}'
+  vars:
+    packages:
+      - impacket
+      - certipy-ad
+      - bloodhound-ce
+      - pypykatz
+      - pywhisker
+      - mitm6
+  community.general.pipx:
+    name: "{{ item }}"
+    state: latest
+  with_items: "{{ packages }}"
+
+
+## Install Ruby Tools ##
+
+- name: Install Evil-WinRM
+  community.general.gem:
+    name: evil-winrm
+    state: latest
+    executable: /usr/bin/gem
+  become: yes
+  become_user: "{{ user }}"
+  environment:
+    PATH: /usr/bin:/home/{{ user }}/.local/share/gem/ruby/3.0.0/bin
+
+
+## Install Go Tools ##
+
+- import_tasks: helpers/install_go_tool.yaml
+  vars:
+    name: kerbrute
+    link: github.com/ropnop/kerbrute@master
+
+
+## PowerShell Tools ##
+
+# AADInternals
+- import_tasks: helpers/install_git_tool.yaml
+  vars:
+    name: AADInternals
+    link: https://github.com/Gerenios/AADInternals
+
+# GraphRunner
+- import_tasks: helpers/install_git_tool.yaml
+  vars:
+    name: GraphRunner
+    link: https://github.com/dafthack/GraphRunner/
+
+# Nishang
+- import_tasks: helpers/install_git_tool.yaml
+  vars:
+    name: nishang
+    link: https://github.com/samratashok/nishang

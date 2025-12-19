@@ -1,0 +1,14 @@
+
+- name: Install RsaCtfTool
+  become: true
+  become_user: '{{ user }}'
+  community.general.pipx:
+    name: rsactftool
+    source: git+https://github.com/RsaCtfTool/RsaCtfTool
+
+- name: Install hashcat
+  apt:
+    pkg: 
+      - hashcat
+
+- include_tasks: install_john.yaml

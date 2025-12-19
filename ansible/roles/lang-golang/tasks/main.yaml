@@ -1,0 +1,47 @@
+
+- name: Check if the desired version of Golang is installed
+  lineinfile:
+    name: /usr/local/go/VERSION
+    line: "{{ version }}"
+    state: present
+    create: yes
+  check_mode: yes
+  register: installed
+
+- name: Delete any existing Golang installs
+  ansible.builtin.file:
+    state: absent
+    path: /usr/local/go
+  when: installed.changed == true
+
+- name: Download the Golang release
+  ansible.builtin.get_url:
+    url: https://go.dev/dl/{{ version }}.linux-amd64.tar.gz
+    dest: /tmp/go.tar.gz
+    owner: "{{ user }}"
+    mode: '0700'
+  when: installed.changed == true
+
+- name: Unarchive the downloaded Golang installation
+  ansible.builtin.unarchive:
+    src: /tmp/go.tar.gz
+    dest: /usr/local
+    remote_src: yes
+  when: installed.changed == true
+
+- name: Check if Golang is added to $PATH
+  lineinfile:
+    name: /home/{{ user }}/.bashrc
+    line: "# add go to path"
+    state: present
+  check_mode: yes
+  register: line_present
+
+- name: Add Golang to $PATH
+  ansible.builtin.lineinfile:
+    path: /home/{{ user }}/.bashrc
+    line: |
+
+      # add go to path
+      export PATH=$PATH:/usr/local/go/bin:/home/{{ user }}/go/bin
+  when: line_present.changed == true

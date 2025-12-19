@@ -1,0 +1,23 @@
+
+- name: Install tmux
+  apt:
+    pkg:
+      - tmux
+    update_cache: true
+
+- name: Create tmux config file
+  ansible.builtin.copy:
+    src: files/tmux.conf
+    dest: /home/{{ user }}/.tmux.conf
+    owner: "{{ user }}"
+    group: "{{ user }}"
+    mode: '0644'
+
+- name: Set tmux as the default terminal
+  ansible.builtin.lineinfile:
+    path: /home/{{ user }}/.bashrc
+    line: |
+      # use tmux by default
+      if command -v tmux &> /dev/null && [ -n "$PS1" ] && [[ ! "$TERM" =~ screen ]] && [[ ! "$TERM" =~ tmux ]] && [ -z "$TMUX" ]; then
+        exec tmux
+      fi

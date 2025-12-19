@@ -1,0 +1,20 @@
+
+# documentation: https://bloodhound.specterops.io/get-started/quickstart/community-edition-quickstart
+
+- name: Download bloodhound-cli
+  ansible.builtin.get_url:
+    url: https://github.com/SpecterOps/bloodhound-cli/releases/latest/download/bloodhound-cli-linux-amd64.tar.gz
+    dest: /tmp/bloodhound-cli-linux-amd64.tar.gz
+    mode: 0600
+
+- name: Extract bloodhound-cli
+  ansible.builtin.unarchive:
+    src: /tmp/bloodhound-cli-linux-amd64.tar.gz
+    dest: /usr/local/bin
+    remote_src: yes
+    owner: root
+    group: root
+    mode: 0755
+
+- name: Install BloodHound
+  ansible.builtin.shell:  /usr/local/bin/bloodhound-cli install

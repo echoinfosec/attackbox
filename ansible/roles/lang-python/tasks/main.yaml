@@ -1,0 +1,15 @@
+
+- name: Install python dependency management tools
+  apt:
+    pkg:
+      - pipx
+      - pip
+    update_cache: true
+
+- name: Create the pyenv directory
+  file:
+    path: /home/{{ user }}/pyenv
+    state: directory
+    mode: 0750
+    owner: "{{ user }}"
+    group: "{{ user }}"

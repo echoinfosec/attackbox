@@ -1,0 +1,36 @@
+
+- name: Update apt cache
+  apt:
+    update_cache: true
+
+- name: Install PowerShell dependancies
+  apt:
+    pkg:
+      - wget
+      - apt-transport-https
+      - software-properties-common
+    state: latest
+
+- name: Download the Microsoft repository keys
+  ansible.builtin.get_url:
+    url: "https://packages.microsoft.com/config/{{ ansible_distribution | lower }}/{{ ansible_distribution_version}}/packages-microsoft-prod.deb"
+    dest: /tmp/packages-microsoft-prod.deb
+
+- name: Register the Microsoft repository keys
+  ansible.builtin.apt:
+    deb: /tmp/packages-microsoft-prod.deb
+
+- name: Delete the Microsoft repository keys file
+  ansible.builtin.file:
+    state: absent
+    path: /tmp/packages-microsoft-prod.deb
+
+- name: Update apt cache
+  apt:
+    update_cache: true
+
+- name: Install PowerShell
+  apt:
+    pkg:
+      - powershell
+    state: latest

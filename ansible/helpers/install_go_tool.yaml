@@ -1,0 +1,7 @@
+
+- name: Install {{ name }}
+  ansible.builtin.command: /usr/local/go/bin/go install {{ link }}
+  become: yes
+  become_user: "{{ user }}"
+  args:
+    creates: "/home/{{ user }}/go/bin/{{ name }}"

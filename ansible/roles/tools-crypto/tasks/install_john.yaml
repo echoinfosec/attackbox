@@ -1,0 +1,42 @@
+
+- include_tasks: helpers/install_git_tool.yaml
+  vars:
+    name: john
+    link: https://github.com/openwall/john
+
+- name: Update apt cache
+  apt:
+    update_cache: true
+
+- name: Install requirements for john
+  apt:
+    pkg:
+      - libssl3
+      - libssl-dev
+    state: latest
+
+- name: Configure john
+  ansible.builtin.shell:
+    chdir: /opt/john/src
+    cmd: ./configure
+
+- name: Build john
+  community.general.make:
+    chdir: /opt/john/src
+
+- name: Check if john has an alias
+  lineinfile:
+    name: /home/{{ user }}/.bashrc
+    line: "# add alias for john"
+    state: present
+  check_mode: yes
+  register: line_present
+
+- name: Add alias for john
+  ansible.builtin.lineinfile:
+    path: /home/{{ user }}/.bashrc
+    line: |
+
+      # add alias for john
+      alias john="/opt/john/run/john"
+  when: line_present.changed == true

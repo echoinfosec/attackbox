@@ -1,0 +1,14 @@
+- include_tasks: install_xubuntu.yaml
+
+- name: Install graphical utilities
+  apt:
+    pkg:
+      - firefox
+      - mousepad
+      - audacity
+      - flameshot
+      - libreoffice-writer
+      - libreoffice-calc
+      - sqlitebrowser
+    state: latest
+    update_cache: true

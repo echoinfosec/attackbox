@@ -1,0 +1,23 @@
+- name: Install apt-transport-https
+  apt:
+    pkg:
+      - apt-transport-https
+    update_cache: true
+
+- name: Change apt to use https
+  ansible.builtin.replace:
+    path: /etc/apt/sources.list
+    regexp: 'deb http:'
+    replace: 'deb https:'
+
+- name: Update apt cache
+  apt:
+    update_cache: true
+
+- name: Install Linux utilities with apt
+  apt:
+    pkg:
+      - virtualenv
+      - jq
+      - dos2unix
+    state: latest

@@ -1,0 +1,14 @@
+
+- name: Install vim
+  apt:
+    pkg:
+      - vim
+    update_cache: true
+
+- name: Create vim config file
+  ansible.builtin.copy:
+    src: files/vimrc
+    dest: /home/{{ user }}/.vimrc
+    owner: "{{ user }}"
+    group: "{{ user }}"
+    mode: '0644'

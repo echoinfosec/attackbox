@@ -1,0 +1,29 @@
+
+- name: Check if {{ name }} is installed
+  stat:
+    path: "/opt/{{ name }}"
+  register: dir
+
+- name: Download {{ name }} from GitHub
+  ansible.builtin.git:
+    repo: "{{ link }}"
+    dest: "/opt/{{ name }}"
+  when: not dir.stat.exists
+
+- name: Recursively change ownership of {{ name }}
+  ansible.builtin.file:
+    path: "/opt/{{ name }}"
+    state: directory
+    recurse: yes
+    owner: "{{ user }}"
+    group: "{{ user }}"
+  when: not dir.stat.exists
+
+- name: Install {{ name }} requirements
+  ansible.builtin.pip:
+    virtualenv: "/home/{{ user }}/pyenv/{{ name }}"
+    requirements: /opt/{{ name }}/requirements.txt
+  when: 
+    - not dir.stat.exists
+    - install_requirementstxt is defined
+    - install_requirementstxt == true

@@ -1,0 +1,22 @@
+
+# sqlmap
+- include_tasks: helpers/install_git_tool.yaml
+  vars:
+    name: sqlmap
+    link: https://github.com/sqlmapproject/sqlmap
+
+## Install Go Tools ##
+- include_tasks: helpers/install_go_tool.yaml
+  vars:
+    name: gobuster
+    link: github.com/OJ/gobuster/v3@latest
+
+- include_tasks: helpers/install_go_tool.yaml
+  vars:
+    name: nuclei
+    link: github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest
+
+- include_tasks: helpers/install_go_tool.yaml
+  vars:
+    name: dnsx
+    link: github.com/projectdiscovery/dnsx/cmd/dnsx@latest
